@@ -1,0 +1,40 @@
+.disc-player {
+  position: absolute; z-index: 25; left: 50%; bottom: max(12px, 2.5svh); transform: translateX(-50%);
+  width: min(540px, calc(100% - 40px)); text-align: center; color: #f7f5f3;
+  font-family: system-ui, sans-serif; user-select: none;
+}
+.disc-player h2 { margin: 0; font-size: clamp(24px, 4.5svh, 32px); line-height: 1.12; font-weight: 750; letter-spacing: -.045em; }
+.player-meta { color: #a5a2a2; font-size: 13px; font-weight: 550; margin-top: 5px; }
+.player-wave { position: relative; height: clamp(24px, 4svh, 34px); margin-top: 10px; }
+.player-wave canvas { display: block; width: 100%; height: 100%; }
+.player-wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.player-wave input:disabled { cursor: default; }
+.player-wave:has(input:focus-visible) canvas { filter: brightness(1.35); }
+.player-times { display: flex; justify-content: space-between; margin-top: 3px; color: #aaa6a6; font: 600 12px/1.2 ui-monospace, Consolas, monospace; }
+.player-controls { display: flex; align-items: center; justify-content: center; gap: 11px; margin-top: 8px; }
+.player-controls button {
+  display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: #242424; color: #f5f3f1; cursor: pointer; padding: 0;
+}
+.player-controls button.player-play { width: 46px; height: 46px; }
+.player-controls svg { width: 19px; height: 19px; }
+.player-controls .player-play svg { width: 22px; height: 22px; }
+.player-controls button:disabled { color: #aaa; background: #202020; cursor: default; }
+.player-controls button:not(:disabled):hover { background: #404040; }
+.player-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.disc-player .player-status { margin: 4px 0 0; color: #858181; font-size: 11px; }
+.disc-stage--held { --player-space: clamp(184px, 31svh, 240px); }
+.disc-stage--held .wave { bottom: var(--player-space); }
+.disc-stage--held .callout, .disc-stage--held .disc-hint { display: none; }
+@media (max-height: 500px) {
+  .disc-stage--held { --player-space: 144px; }
+  .disc-player { bottom: 7px; }
+  .disc-player h2 { font-size: 20px; }
+  .player-meta { font-size: 11px; margin-top: 2px; }
+  .player-wave { height: 22px; margin-top: 4px; }
+  .player-controls { margin-top: 4px; gap: 8px; }
+  .player-controls button { width: 28px; height: 28px; }
+  .player-controls button.player-play { width: 34px; height: 34px; }
+  .disc-player .player-status { font-size: 10px; margin-top: 2px; }
+}
+

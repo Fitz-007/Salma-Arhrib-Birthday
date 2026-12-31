@@ -1,0 +1,178 @@
+@font-face {
+  font-family: "Playfair Display";
+  src: url("./assets/playfair-display.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atlante Display";
+  src: url("./assets/atlante-display.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Parfumerie Script";
+  src: url("./assets/parfumerie-script.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("./assets/newsreader-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+:root {
+  background: #1c1c1b;
+  color: #f4efe6;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+body { margin: 0; min-width: 280px; }
+.studio { min-height: 100svh; display: flex; flex-direction: column; }
+.intro-track { height: 260svh; position: relative; z-index: 1; }
+.intro-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #1c1c1b;
+  color: #f4efe6;
+}
+.poppy-canvas { display: block; width: 100%; height: 100%; }
+/* Intro's bottom melts into the cosmos navy so the 1st->2nd handoff never shows a raw edge. */
+.intro-stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34svh;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, #03040a 22%, transparent) 55%,
+    color-mix(in srgb, #03040a 70%, transparent) 82%,
+    #03040a 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.cosmos-track { height: 420svh; position: relative; z-index: 2; background: transparent; }
+.cosmos-stage { position: sticky; top: 0; height: 100svh; background: #03040a; pointer-events: none; }
+/* Soft seam: the space black bleeds up into the greeting while the screens slide. */
+.cosmos-stage::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  /* Grows from nothing but always ends in solid black, so no edge shows at any scroll position. */
+  height: calc(var(--seam, 0) * 55svh);
+  background: linear-gradient(to bottom, transparent, rgb(3 4 10 / .1) 20%, rgb(3 4 10 / .45) 45%, rgb(3 4 10 / .8) 65%, rgb(3 4 10 / .96) 82%, #03040a 92%);
+  pointer-events: none;
+}
+.cosmos-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* Third screen: warm off-white that rises over the Earth with a long soft edge. */
+.dawn {
+  overflow: clip;
+  position: relative;
+  z-index: 3;
+  padding-top: 80svh;
+  margin-top: -100svh;
+  background: linear-gradient(to bottom,
+    rgb(255 222 150 / 0) 0,
+    rgb(255 222 150 / .07) 14svh,
+    rgb(253 224 160 / .24) 30svh,
+    rgb(250 228 176 / .52) 46svh,
+    rgb(251 236 196 / .82) 61svh,
+    rgb(251 241 214 / .96) 72svh,
+    #fbf4df 80svh);
+}
+/* Third screen letter. Lockup look: heavy blue italic caps with a black script laid over them.
+   Atlante Display and Parfumerie Script are bundled; the Google fonts are only fallbacks. */
+.dawn-page {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4vw;
+  padding: 4svh clamp(24px, 7vw, 120px);
+  color: #2b3119;
+  /* One size unit for the letter, so it grows with the screen without overflowing it. */
+  --u: min(1vw, 1.7svh);
+}
+.dawn-letter { font-family: "Playfair Display", serif; max-width: 100%; }
+.dawn-letter p { margin: 0; }
+.dawn-kicker { font: 700 max(12px, calc(var(--u) * 1.05))/1.8 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #5c6e2a; }
+.dawn-text { font-size: max(17px, calc(var(--u) * 1.6)); line-height: 1.55; margin-top: 1.6svh !important; }
+.lockup { --size: calc(var(--u) * 8.8); margin: 3svh 0 0; font-size: var(--size); font-weight: 400; line-height: 1; }
+.lockup-caps {
+  display: block;
+  font-family: "Atlante Display", "Playfair Display", serif;
+  /* Only the upright Regular cut is bundled, so the Black italic look is drawn from it. */
+  font-style: oblique 14deg;
+  font-weight: 400;
+  -webkit-text-stroke: .032em currentColor;
+  text-transform: uppercase;
+  color: #56761c;
+}
+.lockup-script {
+  display: block;
+  position: relative;
+  margin: -.24em 0 0 .7em;
+  font-family: "Parfumerie Script", "Pinyon Script", cursive;
+  font-size: 1.8em;
+  line-height: 1;
+  color: #232911;
+  -webkit-text-stroke: .006em currentColor;
+  white-space: nowrap;
+}
+.lockup-star { font-size: .2em; margin-left: .5em; vertical-align: top; color: #e0a200; }
+.dawn-chapter { margin-top: 4svh !important; }
+.dawn-sign { font-family: "Parfumerie Script", "Pinyon Script", cursive; font-size: max(40px, calc(var(--u) * 4)); line-height: 1.08; -webkit-text-stroke: .014em currentColor; margin-top: 2.4svh !important; }
+/* Daisies and their background word, to the right of the letter. */
+.bouquet { flex: 1; min-width: 0; margin: 0; display: grid; justify-items: center; container-type: inline-size; }
+.bouquet > * { grid-area: 1 / 1; }
+.bouquet .flowers { align-self: end; width: min(82cqw, 62svh); margin-top: 12cqw; }
+.flowers { position: relative; aspect-ratio: 4 / 5; }
+.flowers img, .flowers-model { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.flowers-effect { position: absolute; left: -15%; top: -8%; width: 130%; height: 116%; pointer-events: none; }
+.bouquet-word {
+  align-self: start;
+  font: italic 300 31cqw/1 "Newsreader", serif;
+  letter-spacing: -.02em;
+  color: rgb(122 144 74 / .24);
+  white-space: nowrap;
+  user-select: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .dawn-page { flex-direction: column; align-items: stretch; justify-content: center; padding-block: 8svh; }
+  .bouquet { flex: none; width: 100%; }
+  .dawn-page { --u: 1.1svh; }
+  .lockup { --size: 15.5vw; }
+}
+.gallery section { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8vw; padding: 9svh 8vw; color: #4a2f3a; }
+.gallery section.gallery-dark { color: #fff3e6; }
+.gallery h2 { width: 100%; margin: 0; text-align: center; font: italic 300 clamp(3rem, 12vw, 9rem)/1 "Newsreader", serif; opacity: .55; }
+.gallery figure { margin: 0; width: min(70vw, 420px); text-align: center; font: 600 .9rem system-ui, sans-serif; letter-spacing: .2em; }
+.gallery figcaption { margin-top: 3svh; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-track { height: 100svh; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

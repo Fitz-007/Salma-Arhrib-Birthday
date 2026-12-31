@@ -1,0 +1,106 @@
+/* The five extra third screens. Daisies keeps the base look in style.css. */
+.dawn--rose {
+  --paper: 126 24 48; --glow: 214 80 105; --ink: #fff0e6; --caps: #ffc9cf; --script: #fff6ee; --accent: #f3a9b4; --word: rgb(255 214 220 / .17);
+  --caps-font: "Cormorant Garamond", serif; --caps-weight: 600; --caps-style: italic; --script-font: "Great Vibes", cursive; --body-font: "Cormorant Garamond", serif;
+}
+.dawn--tulip {
+  --paper: 249 218 218; --glow: 255 170 180; --ink: #5a2634; --caps: #c2456a; --script: #4a1826; --accent: #b23b62; --word: rgb(194 69 106 / .17);
+  --caps-font: "Fraunces", serif; --caps-weight: 900; --caps-style: normal; --script-font: "Caveat", cursive; --body-font: "Fraunces", serif;
+}
+.dawn--lavender {
+  --paper: 58 46 92; --glow: 150 125 205; --ink: #f4eeff; --caps: #cfbcff; --script: #fffaff; --accent: #c4aef0; --word: rgb(207 188 255 / .16);
+  --caps-font: "Italiana", serif; --caps-weight: 400; --caps-style: normal; --script-font: "Allura", cursive; --body-font: "Italiana", serif;
+}
+.dawn--sunflower {
+  --paper: 247 219 130; --glow: 255 200 80; --ink: #3d2708; --caps: #5a3705; --script: #8a3d00; --accent: #7a4a00; --word: rgb(122 74 0 / .15);
+  --caps-font: "Abril Fatface", serif; --caps-weight: 400; --caps-style: normal; --script-font: "Sacramento", cursive; --body-font: "DM Serif Display", serif;
+}
+.dawn--bluebell {
+  --paper: 205 214 240; --glow: 160 185 245; --ink: #1d2a55; --caps: #2c4aa0; --script: #121c40; --accent: #2f4b9c; --word: rgb(44 74 160 / .17);
+  --caps-font: "DM Serif Display", serif; --caps-weight: 400; --caps-style: italic; --script-font: "Petit Formal Script", cursive; --body-font: "DM Serif Display", serif;
+}
+
+.dawn:not(.dawn--daisy) {
+  background: linear-gradient(to bottom, rgb(var(--glow) / 0) 0, rgb(var(--glow) / .08) 14svh, rgb(var(--glow) / .25) 30svh,
+    rgb(var(--glow) / .55) 46svh, rgb(var(--paper) / .84) 61svh, rgb(var(--paper) / .97) 72svh, rgb(var(--paper)) 80svh);
+}
+.dawn:not(.dawn--daisy) .dawn-page { color: var(--ink); }
+.dawn:not(.dawn--daisy) .dawn-letter { font-family: var(--body-font); }
+.dawn:not(.dawn--daisy) .dawn-kicker { color: var(--accent); }
+.dawn:not(.dawn--daisy) .dawn-text { font-size: max(18px, calc(var(--u) * 1.75)); }
+.dawn:not(.dawn--daisy) .lockup-caps {
+  font-family: var(--caps-font); font-weight: var(--caps-weight); font-style: var(--caps-style);
+  -webkit-text-stroke: 0; font-synthesis: style; color: var(--caps);
+}
+.dawn:not(.dawn--daisy) .lockup-script { font-family: var(--script-font); color: var(--script); -webkit-text-stroke: 0; font-size: 1.45em; margin-top: -.12em; }
+.dawn:not(.dawn--daisy) .lockup-star { color: var(--accent); }
+.dawn:not(.dawn--daisy) .dawn-sign { font-family: var(--script-font); -webkit-text-stroke: 0; font-size: max(30px, calc(var(--u) * 3)); line-height: 1.2; }
+.dawn:not(.dawn--daisy) .bouquet-word { color: var(--word); font-family: var(--caps-font); font-style: var(--caps-style); font-weight: var(--caps-weight); font-size: 26cqw; }
+
+@media (min-aspect-ratio: 1001/1000) {
+  /* Roses: a theatre. Title on top, the bouquet centre stage, words on both sides. */
+  .dawn--rose .dawn-page, .dawn--lavender .dawn-page, .dawn--sunflower .dawn-page { display: grid; align-content: center; column-gap: 3vw; }
+  .dawn--rose .dawn-letter, .dawn--lavender .dawn-letter, .dawn--sunflower .dawn-letter { display: contents; }
+  .dawn--rose .dawn-page {
+    grid-template: "kicker kicker kicker" "title title title" "intro flowers chapter" "tag flowers sign" / 1fr 1.1fr 1fr;
+    text-align: center;
+  }
+  .dawn--rose .dawn-kicker:first-child, .dawn--lavender .dawn-kicker:first-child { grid-area: kicker; }
+  .dawn-page > .dawn-letter > .dawn-intro { grid-area: intro; }
+  .dawn-page > .dawn-letter > .lockup { grid-area: title; }
+  .dawn-page > .dawn-letter > .dawn-tag { grid-area: tag; }
+  .dawn-page > .dawn-letter > .dawn-chapter { grid-area: chapter; }
+  .dawn-page > .dawn-letter > .dawn-sign { grid-area: sign; }
+  .dawn--rose .bouquet, .dawn--lavender .bouquet, .dawn--sunflower .bouquet { grid-area: flowers; }
+  .dawn--rose .lockup { --size: calc(var(--u) * 6.4); margin: 0; display: flex; justify-content: center; align-items: baseline; gap: .15em; }
+  .dawn--rose .lockup-script { margin: 0; font-size: 1.5em; }
+  .dawn--rose .bouquet .flowers { width: min(80cqw, 43svh); margin-top: 17cqw; }
+  .dawn--rose .bouquet .bouquet-word { font-size: 40cqw; }
+  .dawn--rose .dawn-intro, .dawn--rose .dawn-chapter { align-self: end; margin-bottom: 3svh !important; }
+  .dawn--rose .dawn-tag, .dawn--rose .dawn-sign { align-self: start; }
+
+  /* Tulips: the daisy layout in a mirror, bouquet on the left. */
+  .dawn--tulip .dawn-page { flex-direction: row-reverse; text-align: right; }
+  .dawn--tulip .lockup-caps { font-size: .78em; }
+  .dawn--tulip .lockup-script { margin: -.1em .2em 0 0; font-size: 1.9em; }
+  .dawn--tulip .bouquet .flowers { rotate: -5deg; }
+
+  /* Lavender: four corners around a centred bouquet. */
+  .dawn--lavender .dawn-page { grid-template: "kicker flowers intro" "title flowers intro" "chapter flowers sign" / 1.25fr 1fr 1fr; row-gap: 5svh; }
+  .dawn--lavender .dawn-kicker:first-child { align-self: end; }
+  .dawn--lavender .lockup { --size: calc(var(--u) * 5.6); margin: 0; }
+  .dawn--lavender .lockup-script { font-size: 2.2em; margin: 0 0 0 .5em; }
+  .dawn--lavender .dawn-intro { align-self: center; text-align: right; grid-row: 1 / 3; }
+  .dawn--lavender .dawn-tag { display: none; }
+  .dawn--lavender .dawn-chapter { align-self: end; margin: 0 !important; }
+  .dawn--lavender .dawn-sign { align-self: end; text-align: right; }
+  .dawn--lavender .bouquet { align-self: center; }
+  .dawn--lavender .bouquet .flowers { width: min(96cqw, 60svh); }
+
+  /* Sunflowers: a poster, with the headline running across the top. */
+  .dawn--sunflower .dawn-page { grid-template: "title title" "kicker flowers" "intro flowers" "tag flowers" "chapter flowers" "sign flowers" / 1fr 1fr; row-gap: 1.6svh; }
+  .dawn--sunflower .dawn-kicker:first-child { grid-area: kicker; }
+  .dawn--sunflower .lockup { --size: calc(var(--u) * 8.4); margin: 0; display: flex; align-items: center; justify-content: space-between; border-block: 3px solid var(--caps); padding-block: 1svh; text-transform: uppercase; }
+  .dawn--sunflower .lockup-script { margin: 0; text-transform: none; font-size: 1.5em; }
+  .dawn--sunflower .bouquet .flowers { width: min(80cqw, 48svh); margin-top: 3cqw; rotate: 6deg; }
+
+  /* Bluebells: an editorial page with the bouquet under an arch. */
+  .dawn--bluebell .dawn-page { flex-direction: row-reverse; gap: 6vw; }
+  .dawn--bluebell .dawn-letter { flex: 1; border-block: 1px solid var(--accent); padding-block: 3svh; }
+  .dawn--bluebell .lockup { --size: calc(var(--u) * 5.2); }
+  .dawn--bluebell .lockup-script { font-size: 1.9em; margin: .05em 0 0 .6em; }
+  .dawn--bluebell .bouquet { flex: none; width: 38vw; height: 86svh; align-content: end; }
+  .dawn--bluebell .bouquet-word { margin-top: 13svh; font-size: 22cqw; }
+  .dawn--bluebell .bouquet .flowers { width: min(74cqw, 52svh); margin-bottom: 3svh; }
+}
+
+/* Keep each background word readable above its flowers, and the star off the wider headlines. */
+.dawn:not(.dawn--daisy) .lockup-star { display: none; }
+@media (min-aspect-ratio: 1001/1000) {
+  .dawn--tulip .bouquet .flowers, .dawn--lavender .bouquet .flowers { width: min(78cqw, 56svh); margin-top: 15cqw; }
+  .dawn--sunflower .bouquet .flowers { width: min(70cqw, 43svh); margin-top: 16cqw; }
+  .dawn--sunflower .lockup { padding-block: 2svh; }
+}
+
+/* The rose page is the tallest, so it gets less padding. */
+.dawn--rose .dawn-page { padding-block: 2svh; }

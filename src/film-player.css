@@ -1,0 +1,24 @@
+/* Trailer controls, tinted with the day's flower (--glow and --accent come from the cinema screen). */
+.player { position: relative; width: 100%; height: 100%; color: #fff; font-family: system-ui, sans-serif; }
+.player video { display: block; width: 100%; height: 100%; cursor: pointer; }
+.player-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 26px 14px 10px; background: linear-gradient(transparent, rgb(0 0 0 / .8)); opacity: 0; transition: opacity .3s; }
+.player:hover .player-bar, .player:focus-within .player-bar, .player--paused .player-bar, .player--menu .player-bar { opacity: 1; }
+@media (hover: none) { .player-bar { opacity: 1; } }
+.player svg { width: 20px; height: 20px; flex: none; }
+.player-bar button { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.player-bar button:hover { background: rgb(255 255 255 / .16); }
+.player-time { margin-right: auto; padding-left: 4px; font: 600 12px system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.player-volume { appearance: none; width: clamp(64px, 12vw, 108px); height: 16px; margin: 0 8px 0 2px; background: none; cursor: pointer; }
+.player-seek { appearance: none; flex: 0 0 100%; height: 16px; margin: 0; background: none; cursor: pointer; }
+.player-seek::-webkit-slider-runnable-track, .player-volume::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, var(--glow) var(--done), rgb(255 255 255 / .28) var(--done)); }
+.player-seek::-webkit-slider-thumb, .player-volume::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; margin-top: -4.500px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--glow) 55%, transparent); }
+.player-seek::-moz-range-track, .player-volume::-moz-range-track { height: 4px; border-radius: 4px; background: rgb(255 255 255 / .28); }
+.player-seek::-moz-range-progress, .player-volume::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--glow); }
+
+.player-menu { position: absolute; right: 12px; bottom: 58px; display: grid; gap: 2px; min-width: 232px; max-height: calc(100% - 66px); overflow-y: auto; padding: 8px; border: 1px solid color-mix(in srgb, var(--glow) 45%, transparent); border-radius: 18px; background: color-mix(in srgb, var(--glow) 24%, rgb(12 10 14 / .92)); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgb(0 0 0 / .5); animation: menu-in .22s ease-out; }
+@keyframes menu-in { from { opacity: 0; translate: 0 8px; } }
+.player-menu > * { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 11px; background: none; color: #fff; font: 400 14px/1.3 "Playfair Display", serif; text-align: left; text-decoration: none; cursor: pointer; }
+.player-menu > *:hover, .player-menu > *:focus-visible { background: color-mix(in srgb, var(--glow) 45%, transparent); }
+.player-menu small { margin-left: auto; font: 600 11px system-ui, sans-serif; opacity: .65; }
+.player-menu i { width: 20px; flex: none; }
+.player-menu .player-menu-head { border-bottom: 1px solid rgb(255 255 255 / .12); border-radius: 0; }

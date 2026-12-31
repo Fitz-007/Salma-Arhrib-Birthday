@@ -1,0 +1,16 @@
+/* Eighth screen. The archive keeps its own look; only the strip above it fades from the cinema into its paper. */
+.archive { --paper: #1c0811; --from: #45161f; position: relative; z-index: 3; background: var(--paper); }
+.archive--tulip { --paper: #fde9e8; --from: #efd3cd; }
+.archive--daisy { --paper: #fbf6e4; --from: #bcbf9e; }
+.archive--sunflower { --paper: #f9df8d; --from: #c4a56a; }
+.archive--lavender { --paper: #1d1633; --from: #463d54; }
+.archive--bluebell { --paper: #eef2fd; --from: #343b57; }
+.archive-fade { position: relative; height: 80svh; background: linear-gradient(to bottom, color-mix(in srgb, var(--from) 100.0%, var(--paper)) 0.0%, color-mix(in srgb, var(--from) 99.8%, var(--paper)) 6.25%, color-mix(in srgb, var(--from) 98.4%, var(--paper)) 12.5%, color-mix(in srgb, var(--from) 95.1%, var(--paper)) 18.75%, color-mix(in srgb, var(--from) 89.6%, var(--paper)) 25.0%, color-mix(in srgb, var(--from) 82.0%, var(--paper)) 31.25%, color-mix(in srgb, var(--from) 72.5%, var(--paper)) 37.5%, color-mix(in srgb, var(--from) 61.6%, var(--paper)) 43.75%, color-mix(in srgb, var(--from) 50.0%, var(--paper)) 50.0%, color-mix(in srgb, var(--from) 38.4%, var(--paper)) 56.25%, color-mix(in srgb, var(--from) 27.5%, var(--paper)) 62.5%, color-mix(in srgb, var(--from) 18.0%, var(--paper)) 68.75%, color-mix(in srgb, var(--from) 10.4%, var(--paper)) 75.0%, color-mix(in srgb, var(--from) 4.9%, var(--paper)) 81.25%, color-mix(in srgb, var(--from) 1.6%, var(--paper)) 87.5%, color-mix(in srgb, var(--from) 0.2%, var(--paper)) 93.75%, color-mix(in srgb, var(--from) 0.0%, var(--paper)) 100.0%); }
+/* The same paper grain the archive wears, arriving gradually, so its top edge matches. */
+.archive-fade::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: .6; mask-image: linear-gradient(transparent 30%, #000 92%); background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .38  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.archive iframe, .archive-wait { display: block; width: 100%; height: 100svh; border: 0; }
+/* When a poem/book sheet is open inside it, the iframe covers the whole screen so nothing behind it shows.
+   The section itself is lifted above every later scene, otherwise a sibling with a higher z-index (the
+   field/bestie screens) would paint over the fixed iframe's lower half — leaving the next scene peeking through. */
+.archive.detail-open { z-index: 9999; }
+.archive.detail-open iframe { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2000; }

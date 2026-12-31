@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c1c1b" />
+    <title>Happy Birthday Salma</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B8%3C/text%3E%3C/svg%3E" />
+    <meta name="description" content="A little corner of the internet, made just for Salma's twentieth birthday." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Happy Birthday, Salma 🤍" />
+    <meta property="og:description" content="A little corner of the internet, made just for your twentieth birthday." />
+    <meta name="twitter:card" content="summary" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <style>
+      /* Splash / loading screen — styled inline so it paints before anything else loads. */
+      #splash {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; align-items: center; justify-content: center;
+        padding: 9vw 7vw; text-align: center;
+        color: #f3e9ec; font-family: "Nunito", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(135% 105% at 50% 0%, #2b2229 0%, #1a1719 55%, #131112 100%);
+        opacity: 1; transition: opacity .75s ease, visibility .75s;
+      }
+      #splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+      .splash-inner { max-width: 560px; display: flex; flex-direction: column; align-items: center; }
+      .splash-kicker { margin: 0 0 18px; font-size: 12px; letter-spacing: .42em; text-transform: uppercase; color: #e4a7bd; }
+      .splash-title { margin: 0 0 26px; font-family: "Fraunces", Georgia, serif; font-weight: 400; font-size: clamp(40px, 9vw, 70px); line-height: 1.02; }
+      .splash-read { display: flex; flex-direction: column; gap: 15px; max-width: 470px; }
+      .splash-read p { margin: 0; font-size: clamp(15px, 2.3vw, 17px); line-height: 1.75; color: #d9ccd1; }
+      .splash-bar { margin: 36px auto 18px; width: min(240px, 72%); height: 3px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; }
+      .splash-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #e4a7bd, #f6d3df); transition: width .5s ease; }
+      .splash-enter {
+        appearance: none; border: 0; cursor: default; font-family: inherit;
+        font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
+        padding: 13px 32px; border-radius: 999px;
+        background: rgba(255,255,255,.12); color: #bda9b1;
+        transition: transform .3s ease, background .4s ease, color .4s ease;
+      }
+      #splash.ready .splash-enter { cursor: pointer; background: #f0c7d5; color: #2a1a20; animation: splashpulse 2.6s ease-in-out infinite; }
+      #splash.ready .splash-enter:hover, #splash.ready .splash-enter:focus-visible { transform: translateY(-2px); }
+      @keyframes splashpulse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+      @media (prefers-reduced-motion: reduce) {
+        #splash, .splash-bar i { transition: none; }
+        #splash.ready .splash-enter { animation: none; }
+      }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Abril+Fatface&family=Allura&family=Caveat:wght@600&family=Cormorant+Garamond:ital,wght@0,500;1,600&family=DM+Serif+Display:ital@0;1&family=Fraunces:wght@400;900&family=Great+Vibes&family=Italiana&family=Petit+Formal+Script&family=Sacramento&family=Playfair+Display:ital,wght@1,900&family=Gaegu:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" />
+  </head>
+  <body>
+    <div id="splash">
+      <div class="splash-inner">
+        <p class="splash-kicker">for salma</p>
+        <h1 class="splash-title">Happy Birthday</h1>
+        <div class="splash-read">
+          <p>Take a breath before you begin.</p>
+          <p>This whole little place was made just for you — a night sky, a field of flowers, a cake to blow out, a few of your songs, and a letter at the end — put together one quiet piece at a time.</p>
+          <p>Give it a moment to finish loading, then come inside. There's no hurry.</p>
+        </div>
+        <div class="splash-bar" aria-hidden="true"><i></i></div>
+        <button id="splash-enter" class="splash-enter" type="button" disabled>just a moment…</button>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

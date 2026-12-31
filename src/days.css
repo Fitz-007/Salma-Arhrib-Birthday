@@ -1,0 +1,127 @@
+/* Fourth screen. Colours and fonts follow the bouquet; each one has its own layout and scroll effect. */
+.dawn--daisy {
+  --paper: 251 244 223; --glow: 196 214 140; --ink: #2b3119; --caps: #56761c; --script: #232911; --accent: #5c6e2a;
+  --caps-font: "Atlante Display", "Playfair Display", serif; --caps-weight: 400; --caps-style: oblique 14deg;
+  --script-font: "Parfumerie Script", "Pinyon Script", cursive; --body-font: "Playfair Display", serif;
+}
+.days {
+  --u: min(1vw, 1.7svh);
+  position: relative; z-index: 3; min-height: 100svh; overflow: clip; isolation: isolate;
+  display: grid; align-content: center; justify-items: center; row-gap: 2.2svh; column-gap: 4vw;
+  padding: 4svh clamp(24px, 6vw, 110px); text-align: center;
+  background: linear-gradient(to bottom, rgb(var(--paper)) 0, color-mix(in srgb, rgb(var(--paper)), rgb(var(--glow)) 30%) 75svh);
+  color: var(--ink); font-family: var(--body-font);
+}
+.days p, .days h2 { margin: 0; }
+.days > * { min-width: 0; max-width: 100%; }
+.days-kicker { font: 700 max(12px, calc(var(--u) * 1.05))/1.8 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+.days .days-title { font: 400 max(34px, calc(var(--u) * 3.8))/1.25 var(--script-font); color: var(--script); }
+.days-count { font-family: var(--caps-font); font-weight: var(--caps-weight); font-style: var(--caps-style); color: var(--caps); line-height: 1.05; }
+.days-number { font-size: max(78px, calc(var(--u) * 12)); font-variant-numeric: lining-nums tabular-nums; }
+.days-unit { font-size: max(28px, calc(var(--u) * 3.6)); }
+.days-line { font-size: max(17px, calc(var(--u) * 1.6)); line-height: 1.6; }
+.days .days-small { font: var(--caps-weight) max(38px, calc(var(--u) * 3.8))/1.15 var(--caps-font); font-style: var(--caps-style); color: var(--caps); font-variant-numeric: lining-nums tabular-nums; }
+.days-caption { font-size: max(15px, calc(var(--u) * 1.2)); line-height: 1.6; }
+.days .days-close { font: 400 max(30px, calc(var(--u) * 2.9))/1.35 var(--script-font); color: var(--script); }
+.days-decor { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.days-decor i { position: absolute; display: none; }
+
+/* Daisies: a ring of petals opens around the count. */
+.days--daisy .days-title, .days--daisy .days-close { -webkit-text-stroke: .016em currentColor; }
+.days--daisy .days-decor i {
+  display: block; left: 50%; top: 36%; width: calc(var(--u) * 2.2); height: calc(var(--u) * 6.5); border-radius: 50%;
+  background: #fffdf4; box-shadow: 0 0 0 1px rgb(120 140 60 / .18);
+  opacity: calc(var(--p) * .6); transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(calc(var(--n) * 25.7deg + var(--p) * 60deg)) translateY(calc(var(--u) * (6 + var(--p) * 17)));
+}
+.days--daisy .days-decor i:nth-child(even) { background: #f2b705; height: calc(var(--u) * 2.2); }
+
+/* Roses: the numbers count down while petals fall. */
+.days--rose .days-decor i {
+  display: block; left: calc(var(--n) * 7.3%); top: -4%; width: 18px; height: 26px; border-radius: 80% 10% 70% 30%;
+  background: #e2718a; opacity: .75;
+  transform: translateY(calc(var(--p) * (40svh + var(--n) * 5svh))) rotate(calc(var(--n) * 47deg + var(--p) * 300deg));
+}
+.days--rose .days-decor i:nth-child(3n) { background: #b3173c; }
+.days--rose .days-line { opacity: clamp(0, calc((var(--p) - .3) * 2), 1); }
+
+/* Tulips: everything sprouts up, one after another. */
+.days--tulip > :not(.days-decor) { --q: clamp(0, calc(var(--p) * 2.2 - var(--delay, 0)), 1); opacity: var(--q); translate: 0 calc((1 - var(--q)) * 12svh); }
+.days--tulip > .days-title { --delay: .2; }
+.days--tulip > .days-count { --delay: .45; }
+.days--tulip > .days-line { --delay: .65; }
+.days--tulip > .days-hours { --delay: .8; }
+.days--tulip > .days-minutes { --delay: .95; }
+.days--tulip > .days-close { --delay: 1.15; }
+.days--tulip .days-stat { width: 100%; }
+
+/* Lavender: the screen comes out of a mist. */
+.days--lavender > :not(.days-decor) { filter: blur(calc((1 - var(--p)) * 16px)); opacity: calc(.15 + var(--p) * .85); }
+.days--lavender .days-title { letter-spacing: calc((1 - var(--p)) * .25em); }
+.days--lavender .days-decor i {
+  display: block; left: calc(var(--n) * 7.5% - 4%); top: calc(12% + var(--n) * 37% - var(--n) * 31.5%); width: 14vw; height: 14vw; border-radius: 50%;
+  background: radial-gradient(rgb(207 188 255 / .2), transparent 70%); translate: 0 calc(var(--p) * -9svh); scale: calc(1.6 - var(--p) * .6);
+}
+
+/* Sunflowers: the sun rises behind the count and its rays turn. */
+.days--sunflower .days-decor i:first-child {
+  display: block; left: 50%; top: 50%; width: 130vmax; height: 130vmax; translate: -50% calc(-50% + (1 - var(--p)) * 70svh);
+  rotate: calc(var(--p) * 75deg); border-radius: 50%;
+  background: repeating-conic-gradient(rgb(255 170 20 / .2) 0 7deg, transparent 7deg 15deg);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 85%);
+}
+.days--sunflower .days-decor i:nth-child(2) {
+  display: block; left: 50%; top: 50%; width: calc(var(--u) * 40); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(#fff3b0 0 40%, rgb(255 205 60 / .75) 62%, transparent 71%);
+  translate: -50% calc(-50% + (1 - var(--p)) * 80svh);
+}
+
+/* Bluebells: a bound page, with digits rolling like drums. */
+.drums { display: inline-flex; line-height: 1; }
+.drum { display: inline-block; height: 1em; overflow: hidden; }
+.drum > span { display: block; }
+.drum > span > span { display: block; height: 1em; line-height: 1; text-align: center; }
+.days--bluebell .days-decor i:first-child { display: block; inset: 3svh 3vw; border: 1px solid rgb(44 74 160 / .45); outline: 1px solid rgb(44 74 160 / .25); outline-offset: 7px; clip-path: inset(-10px -10px calc((1 - var(--p)) * 100%) -10px); }
+
+@media (min-aspect-ratio: 1001/1000) {
+  /* Daisies: centred, two figures side by side. */
+  .days--daisy, .days--sunflower { grid-template: "kicker kicker" "title title" "count count" "line line" "hours minutes" "close close" / minmax(0, 30vw) minmax(0, 30vw); justify-content: center; }
+  .days-kicker { grid-area: kicker; }
+  .days > .days-title { grid-area: title; }
+  .days-count { grid-area: count; }
+  .days-line { grid-area: line; }
+  .days-hours { grid-area: hours; }
+  .days-minutes { grid-area: minutes; }
+  .days > .days-close { grid-area: close; }
+
+  /* Roses: a huge number on the left, the letter down the right. */
+  .days--rose { grid-template: "count kicker" "count title" "count line" "count hours" "count minutes" "count close" / 1.15fr 1fr; justify-items: start; text-align: left; }
+  .days--rose .days-count { justify-self: center; align-self: center; display: flex; flex-direction: column; align-items: center; }
+  .days--rose .days-number { font-size: calc(var(--u) * 15); }
+  .days--rose .days-stat { display: flex; align-items: center; gap: 1.6vw; border-top: 1px solid rgb(255 214 220 / .3); padding-top: 1.6svh; width: 100%; }
+  .days--rose .days-small { min-width: 5.4em; }
+
+  /* Tulips: three tall petals in a row. */
+  .days--tulip { grid-template: "kicker kicker kicker" "title title title" "hours count minutes" "line line line" "close close close" / 1fr 1.2fr 1fr; }
+  .days--tulip .days-count { display: flex; flex-direction: column; align-self: end; }
+  .days--tulip .days-stat { align-self: end; }
+
+  /* Lavender: a slow, narrow list read from top to bottom beside its title. */
+  .days--lavender { grid-template: "kicker count" "title count" "line hours" "close minutes" / 1fr 1fr; row-gap: 5svh; justify-items: end; text-align: right; }
+  .days--lavender .days-count, .days--lavender .days-stat { justify-self: start; text-align: left; }
+  .days--lavender .days-stat { border-left: 1px solid rgb(207 188 255 / .45); padding-left: 2vw; }
+  .days--lavender .days-number { font-size: calc(var(--u) * 11); }
+
+  /* Bluebells: a two-page spread. */
+  .days--bluebell { grid-template: "kicker hours" "title hours" "count minutes" "line minutes" "close close" / 1fr 1fr; row-gap: 3svh; }
+  .days--bluebell .days-stat { border-left: 1px solid rgb(44 74 160 / .35); align-self: stretch; justify-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .days--bluebell .days-close { padding-top: 3svh; }
+}
+
+/* The third screen dissolves as it leaves. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .dawn-page { animation: screen-out linear both; animation-timeline: view(); animation-range: exit 0% exit 85%; }
+  }
+}
+@keyframes screen-out { to { opacity: 0; } }

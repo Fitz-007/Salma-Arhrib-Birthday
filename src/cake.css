@@ -1,0 +1,267 @@
+/* Eleventh screen: the birthday cake — a celebratory finale that flows out of the
+   bestie screen's soft pink. Click the cake to blow out the candles. */
+.cake-scene {
+  --ink: #6b4a57;
+  --rose-deep: #e9638f;
+  position: relative;
+  z-index: 3;
+  overflow: clip;
+  width: 100%;
+  min-height: 100svh;
+  padding: 16svh 6vw 9svh;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(120% 80% at 50% 92%, #ffe6c8 0%, rgb(255 230 200 / 0) 52%),
+    linear-gradient(to bottom, #fffdfe 0%, #fff2f7 32%, #ffe8f0 70%, #ffe0ea 100%);
+  color: var(--ink);
+  font-family: "Nunito", system-ui, sans-serif;
+}
+
+/* ---- falling confetti ---- */
+.cake-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.confetti {
+  position: absolute;
+  top: -6%;
+  opacity: 0.85;
+  animation: confFall var(--d, 8s) linear var(--delay, 0s) infinite;
+}
+@keyframes confFall {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.9; }
+  100% { transform: translate(var(--x, 0), 112svh) rotate(var(--r, 360deg)); opacity: 0; }
+}
+
+/* ---- bunting garland across the top ---- */
+.cake-bunting {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: top center;
+  animation: buntingSway 6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 5px rgb(150 70 90 / 0.14));
+}
+.cake-bunting svg { display: block; }
+@keyframes buntingSway {
+  0%, 100% { transform: rotate(-0.6deg); }
+  50% { transform: rotate(0.6deg); }
+}
+
+/* ---- floating balloons ---- */
+.cake-balloons { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.balloon {
+  position: absolute;
+  width: var(--s, 56px);
+  aspect-ratio: 0.82;
+  border-radius: 48% 48% 48% 48% / 44% 44% 56% 56%;
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 44%),
+    var(--bc, #ffb3cd);
+  box-shadow: inset -6px -9px 13px rgb(120 40 60 / 0.12), 0 12px 20px rgb(150 70 90 / 0.12);
+  transform: translate(-50%, -50%);
+  animation: balloonBob var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -5%;
+  width: 14%; height: 9%;
+  transform: translateX(-50%);
+  background: var(--bc, #ffb3cd);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  filter: brightness(0.9);
+}
+.balloon-string {
+  position: absolute;
+  left: 50%; top: 99%;
+  width: 2px; height: 72%;
+  transform: translateX(-50%) rotate(2deg);
+  transform-origin: top center;
+  background: linear-gradient(to bottom, rgb(231 183 198 / 0.9), rgb(231 183 198 / 0.15));
+  border-radius: 2px;
+}
+@keyframes balloonBob {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+  50% { transform: translate(calc(-50% + var(--sway, 8px)), calc(-50% - 16px)) rotate(3deg); }
+}
+
+/* ---- heading ---- */
+.cake-head { position: relative; z-index: 2; margin-bottom: clamp(1rem, 3svh, 2rem); }
+.cake-kicker {
+  margin: 0;
+  font-size: clamp(12px, 1.6vw, 15px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  opacity: 0.85;
+}
+.cake-title {
+  margin: 0.3rem 0 0.4rem;
+  font-family: "Gaegu", "Nunito", cursive;
+  font-weight: 700;
+  font-size: clamp(38px, 8vw, 72px);
+  line-height: 1;
+  color: var(--rose-deep);
+}
+.cake-sub {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: clamp(16px, 2.2vw, 20px);
+  color: var(--ink);
+  transition: opacity 0.4s ease;
+}
+
+/* ---- the cake (a big clickable button) ---- */
+.cake-stage {
+  position: relative;
+  z-index: 2;
+  width: min(600px, 94vw);
+  aspect-ratio: 760 / 839;
+  margin-top: auto;
+  container-type: size;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.cake-stage:disabled { cursor: default; }
+.cake-stage:focus-visible { outline: 3px solid color-mix(in srgb, var(--rose-deep) 70%, transparent); outline-offset: 6px; border-radius: 12px; }
+.cake-glow {
+  position: absolute;
+  left: 50%; top: 58%;
+  width: 122%; height: 86%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgb(255 212 150 / 0.5), rgb(255 212 150 / 0));
+  pointer-events: none;
+}
+.cake-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 30px rgb(150 70 90 / 0.28));
+  animation: cakeBob 5.5s ease-in-out infinite;
+}
+@keyframes cakeBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.cake-scene[data-blown="true"] .cake-img { animation: cakeBob 5.5s ease-in-out infinite, cakePulse 0.7s ease; }
+@keyframes cakePulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+
+/* ---- candle flames (overlaid on the wicks, blown out on click) ---- */
+.flame {
+  position: absolute;
+  z-index: 2;
+  width: 2.3cqw;
+  height: 3.8cqw;
+  transform: translate(-50%, -100%);
+}
+.flame-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 74%, #fff6d6 0%, #ffdd6e 32%, #ff9f3a 64%, #ff6322 100%);
+  box-shadow: 0 0 1.8cqw 0.5cqw rgb(255 170 70 / 0.72), 0 0 4.4cqw 1.2cqw rgb(255 140 50 / 0.42);
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+.flame-core::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 46%; height: 42%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgb(140 190 255 / 0.9), rgb(140 190 255 / 0));
+}
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  50% { transform: scale(1.06, 0.96) rotate(1deg); }
+  100% { transform: scale(0.97, 1.05) rotate(2deg); }
+}
+.flame-r .flame-core { animation-delay: -0.45s; }
+
+.smoke {
+  position: absolute;
+  left: 50%; bottom: 10%;
+  width: 1cqw; height: 1cqw;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgb(120 120 130 / 0.5);
+  opacity: 0;
+}
+
+.cake-scene[data-blown="true"] .flame-core {
+  animation: none;
+  transform: scale(0.1) translateY(20%);
+  opacity: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+.cake-scene[data-blown="true"] .smoke { animation: smoke 1.5s ease-out forwards; }
+@keyframes smoke {
+  0% { opacity: 0.6; transform: translate(-50%, 0) scale(0.6); }
+  100% { opacity: 0; transform: translate(-50%, -260%) scale(2.6); }
+}
+
+/* ---- burst on blow-out ---- */
+.cake-burst { position: absolute; left: 54%; top: 16%; z-index: 3; pointer-events: none; }
+.spark {
+  position: absolute;
+  left: 0; top: 0;
+  opacity: 0;
+  animation: spark var(--bd, 0.8s) ease-out forwards;
+}
+@keyframes spark {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--bx, 0), var(--by, 0)) rotate(var(--br, 300deg)); opacity: 0; }
+}
+
+.cake-hint {
+  position: relative;
+  z-index: 2;
+  margin: 1rem 0 0;
+  font-family: "Gaegu", "Nunito", cursive;
+  font-size: clamp(15px, 2vw, 19px);
+  color: var(--rose-deep);
+  opacity: 0.8;
+  animation: hintPulse 2.4s ease-in-out infinite;
+}
+@keyframes hintPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+
+.cake-closing {
+  position: relative;
+  z-index: 2;
+  max-width: 34ch;
+  margin: 1rem auto 0;
+  font-family: "Gaegu", "Nunito", cursive;
+  font-size: clamp(17px, 2.4vw, 23px);
+  line-height: 1.35;
+  color: var(--rose-deep);
+  animation: closingIn 0.7s ease both;
+}
+.cake-closing span { font-style: normal; }
+@keyframes closingIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .cake-img, .flame-core, .cake-hint, .cake-bunting, .balloon { animation: none; }
+  .cake-scene[data-blown="true"] .smoke, .spark { animation: none; }
+  .cake-closing { animation: none; }
+}

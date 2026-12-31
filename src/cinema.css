@@ -1,0 +1,82 @@
+/* Seventh screen: movie night. A tall track with a pinned stage. Backgrounds match each popcorn photograph. */
+.cinema {
+  --rise: 0; --burst: 0; --aside: 0; --from: #1c0811; --glow: #8a4656; --ground: #45161f; --text: #fff0ec; --accent: #ffc4cf;
+  position: relative; z-index: 3; height: 340svh; color: var(--text);
+  background: linear-gradient(to bottom, var(--from) 0, var(--ground) 60svh);
+}
+.cinema--tulip { --from: #fde9e8; --glow: #fbf0e6; --ground: #efd3cd; --text: #5a2634; --accent: #b23b62; }
+.cinema--daisy { --from: #fbf6e4; --glow: #e6e6d2; --ground: #bcbf9e; --text: #2b3119; --accent: #4d641a; }
+.cinema--sunflower { --from: #f9df8d; --glow: #f1dfae; --ground: #c4a56a; --text: #3d2708; --accent: #7a4a00; }
+.cinema--lavender { --from: #1d1633; --glow: #9b8bab; --ground: #463d54; --text: #f7f2ff; --accent: #e0d2ff; }
+.cinema--bluebell { --from: #eef2fd; --glow: #8a92b4; --ground: #343b57; --text: #f2f5ff; --accent: #ccd8ff; }
+
+.cinema-stage { position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; }
+.cinema-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--rise);
+  background: radial-gradient(ellipse 60% 55% at calc(50% + var(--side) * var(--aside) * 24%) 52%, var(--glow), transparent 100%); }
+
+.bucket { --w: min(38vw, 48svh); position: absolute; left: 50%; top: 56%; width: var(--w); aspect-ratio: 640 / 763; opacity: var(--rise);
+  translate: calc(-50% + var(--side) * var(--aside) * 25vw) calc(-50% + (1 - var(--rise)) * 45svh); scale: calc(.82 + var(--rise) * .18); }
+.bucket-body { display: block; width: 100%; height: 100%; filter: drop-shadow(0 26px 30px rgb(0 0 0 / .28)); animation: bucket-bob 6s ease-in-out infinite; }
+/* Pieces start hidden behind the bucket and fly out as --burst grows, then drift. */
+.piece { position: absolute; z-index: -1; left: 50%; top: 30%; width: calc(var(--size) * var(--w) / 100); height: auto; pointer-events: none;
+  opacity: clamp(0, calc(var(--burst) * 5), 1);
+  translate: calc(-50% + var(--x) * var(--burst) * var(--w) / 100) calc(-50% + var(--y) * var(--burst) * var(--w) / 100 + var(--burst) * var(--burst) * var(--w) * .06);
+  rotate: calc(var(--burst) * var(--turn) * 1deg); scale: calc(.4 + var(--burst) * .6);
+  animation: piece-drift 4.5s ease-in-out infinite; animation-delay: calc(var(--n) * -.6s); }
+@keyframes piece-drift { 50% { transform: translateY(-10px) rotate(6deg); } }
+@keyframes bucket-bob { 50% { transform: translateY(-8px) rotate(-1deg); } }
+
+.programme { position: absolute; top: 50%; left: 50%; width: min(520px, 42vw); translate: calc(-50% - var(--side) * 23vw) calc(-50% + (1 - var(--aside)) * 6svh); opacity: var(--aside); visibility: hidden; }
+.cinema--ready .programme { visibility: visible; }
+.programme p, .programme h2, .programme ul { margin: 0; padding: 0; }
+.programme-kicker { font: 700 11px/1.6 system-ui, sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+.programme h2 { margin-top: 1.4svh; font: 400 clamp(26px, min(3.6vw, 6svh), 50px)/1.18 "Atlante Display", "Playfair Display", serif; }
+.programme .programme-text { margin-top: 1.6svh; font: 400 clamp(14px, 1.3vw, 17px)/1.7 "Playfair Display", serif; }
+.programme ul { list-style: none; display: flex; gap: clamp(14px, 2vw, 28px); margin-top: 3.2svh; }
+.programme li { display: grid; gap: 10px; justify-items: center; width: min(190px, 19vw, 27svh); text-align: center; font: 600 13px/1.4 system-ui, sans-serif; }
+.poster { position: relative; display: block; width: 100%; aspect-ratio: 2 / 3; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: #111; cursor: pointer; box-shadow: 0 18px 34px rgb(0 0 0 / .35); transition: translate .35s, rotate .35s, box-shadow .35s; }
+.poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poster:hover, .poster:focus-visible { translate: 0 -10px; rotate: -2deg; box-shadow: 0 28px 44px rgb(0 0 0 / .45); }
+.poster:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* One centred column: every line balanced, the posters sitting evenly under it. */
+.programme { text-align: center; }
+.programme h2, .programme .programme-text { text-wrap: balance; margin-inline: auto; }
+.programme h2 { max-width: 14em; font-size: clamp(26px, min(3.2vw, 5.6svh), 46px); }
+.programme .programme-text { max-width: 27em; font-style: italic; opacity: .88; }
+.programme ul { justify-content: center; }
+
+/* A film was chosen: everything else gets out of its way. */
+.cinema--picking .bucket { translate: calc(-50% + var(--side) * 90vw) -50%; opacity: 0; }
+.cinema .bucket, .cinema .programme > *, .cinema .programme li > span, .cinema .programme li { transition: translate .7s cubic-bezier(.65, 0, .2, 1), opacity .5s; }
+.cinema .bucket { transition: translate .7s cubic-bezier(.65, 0, .2, 1), opacity .7s; }
+.cinema:not(.cinema--picking) .bucket { transition: none; }
+.cinema--picking .programme > :not(ul), .cinema--picking .programme li > span, .cinema--picking .programme li:not(:has(.poster--picked)) { translate: calc(var(--side) * -70vw) 0; opacity: 0; }
+.cinema--picking .poster--picked { z-index: 5; translate: none; rotate: none; }
+
+@media (max-aspect-ratio: 1/1) {
+  .bucket { --w: min(56vw, 34svh); translate: -50% calc(-50% - var(--aside) * 30svh + (1 - var(--rise)) * 45svh); scale: calc(.82 + var(--rise) * .18 - var(--aside) * .34); }
+  .cinema-stage::before { background: radial-gradient(ellipse 80% 50% at 50% 40%, var(--glow), transparent 100%); }
+  .programme { top: auto; bottom: 3svh; width: calc(100vw - 36px); text-align: center; translate: -50% calc((1 - var(--aside)) * 6svh); }
+  .programme ul { justify-content: center; margin-top: 2svh; }
+  .programme li { width: min(40vw, 19svh); }
+  .cinema--picking .bucket { translate: -50% -120svh; }
+}
+@media (prefers-reduced-motion: reduce) { .piece, .bucket-body { animation: none; } }
+
+/* Bigger words and posters, sized by both width and height so they always fit one screen. */
+.programme { width: min(720px, 46vw); }
+.programme .programme-kicker { font-size: clamp(11px, min(1.1vw, 2svh), 15px); }
+.programme h2 { font-size: clamp(30px, min(4.2vw, 7.2svh), 68px); max-width: 13em; }
+.programme .programme-text { font-size: clamp(14px, min(1.6vw, 2.7svh), 23px); }
+.programme ul { gap: clamp(16px, 2.4vw, 38px); }
+.programme li { width: min(270px, 21vw, 35svh); font-size: clamp(13px, min(1.2vw, 2.1svh), 17px); }
+@media (max-aspect-ratio: 1/1) {
+  .programme { width: calc(100vw - 32px); }
+  .programme h2 { font-size: clamp(28px, min(8vw, 4.4svh), 60px); }
+  .programme .programme-text { font-size: clamp(14px, min(3.9vw, 2svh), 22px); }
+  .programme li { width: min(43vw, 21svh); }
+}
+
+/* The glow dies out before the screen ends, so it never stops on a hard line. */
+.cinema-stage::before { mask-image: linear-gradient(#000 55%, transparent 98%); }
