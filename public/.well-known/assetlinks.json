@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.talbani.salma",
+      "sha256_cert_fingerprints": [
+        "3E:D4:43:9E:7E:18:C7:D8:55:CA:AD:A5:CB:4B:25:74:41:D1:1E:50:8F:4B:A7:47:A2:A8:E4:34:62:0C:3C:32"
+      ]
+    }
+  }
+]
