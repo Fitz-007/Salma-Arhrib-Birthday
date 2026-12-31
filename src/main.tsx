@@ -44,3 +44,12 @@ function App() {
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
 initSplash();
+
+// Register the service worker so the site can be installed as an app and opens
+// instantly (and offline) on repeat visits. Only in built output (never during
+// dev, where it would fight Vite's hot reload) and only in a secure context.
+if ("serviceWorker" in navigator && import.meta.env.PROD && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => { /* non-fatal */ });
+  });
+}
