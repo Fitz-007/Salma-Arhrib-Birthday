@@ -1,0 +1,11 @@
+{
+  // Cloudflare deploys this as a static site: `npm run build` produces ./dist,
+  // and these assets are served directly (no server-side Worker code needed).
+  "name": "salma-arhrib-birthday",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./dist",
+    // Any unknown path falls back to index.html (this is a single-page app).
+    "not_found_handling": "single-page-application"
+  }
+}
