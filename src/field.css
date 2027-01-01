@@ -219,6 +219,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: flex-start;
   gap: clamp(1.4rem, 5vw, 3.4rem);
 }
 .contact-card {

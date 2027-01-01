@@ -88,6 +88,61 @@ body { margin: 0; min-width: 280px; }
   pointer-events: none;
 }
 .cosmos-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* Scene-2 narrative captions — fade in over the 3D zoom (opacity/transform set per frame in JS) */
+.cosmos-caps { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cosmos-cap {
+  position: absolute;
+  left: 50%; top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(88%, 680px);
+  margin: 0;
+  text-align: center;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.cosmos-cap::before {
+  content: "";
+  position: absolute; inset: -22% -10%;
+  background: radial-gradient(62% 60% at 50% 50%, rgb(3 4 10 / .58), rgb(3 4 10 / 0) 72%);
+  z-index: -1;
+}
+.cosmos-cap figcaption { display: block; }
+.cap-eyebrow, .cap-k, .cap-l { text-shadow: 0 2px 22px rgb(0 0 0 / .7), 0 0 48px rgb(0 0 0 / .5); }
+.cap-eyebrow {
+  display: block;
+  margin-bottom: 1.4rem;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: clamp(10px, 1.5vw, 13px);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / .62);
+  line-height: 1.9;
+}
+.cap-eyebrow span { display: block; }
+.cap-k {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: clamp(11px, 1.6vw, 14px);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgb(255 214 150 / .92);
+}
+.cap-l {
+  display: block;
+  font-family: "Gaegu", "Nunito", cursive;
+  font-size: clamp(23px, 4.4vw, 42px);
+  line-height: 1.24;
+  color: #fff;
+}
+.cap-l + .cap-l {
+  margin-top: 0.18em;
+  font-size: clamp(16px, 2.7vw, 25px);
+  color: rgb(255 255 255 / .86);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cosmos-cap { will-change: opacity; }
+}
 /* Third screen: warm off-white that rises over the Earth with a long soft edge. */
 .dawn {
   overflow: clip;

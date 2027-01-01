@@ -122,8 +122,16 @@ export function FieldScene() {
                 <p className="contact-name">Mohammed Talbani</p>
                 <a className="contact-line" href="tel:+212625951715">+212 625-951715</a>
                 <a className="contact-line" href="tel:+212723399183">+212 723-399183</a>
+                <a className="contact-line" href="tel:+212647945860">+212 647-945860</a>
                 <a className="contact-line" href="https://www.instagram.com/lv.a_911/" target="_blank" rel="noopener noreferrer">@lv.a_911</a>
+                <a className="contact-line" href="https://www.instagram.com/fadfwile9/" target="_blank" rel="noopener noreferrer">@fadfwile9</a>
                 <a className="contact-line" href="mailto:mohammed.talbani.cs@gmail.com">mohammed.talbani.cs@gmail.com</a>
+                <a className="contact-line" href="mailto:m.talbani0481@uca.ac.ma">m.talbani0481@uca.ac.ma</a>
+                <a className="contact-line" href="mailto:talbanimohammed007@gmail.com">talbanimohammed007@gmail.com</a>
+                <a className="contact-line" href="mailto:moewhatsapp.backup@gmail.com">moewhatsapp.backup@gmail.com</a>
+                <a className="contact-line" href="mailto:talbanimohammed.inv@gmail.com">talbanimohammed.inv@gmail.com</a>
+                <a className="contact-line" href="mailto:talbanimohammed.study@gmail.com">talbanimohammed.study@gmail.com</a>
+                <a className="contact-line" href="mailto:tangtangsahur20@gmail.com">tangtangsahur20@gmail.com</a>
               </div>
             </div>
           </div>
