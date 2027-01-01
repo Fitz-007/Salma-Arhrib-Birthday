@@ -92,8 +92,8 @@ body { margin: 0; min-width: 280px; }
 .cosmos-caps { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .cosmos-cap {
   position: absolute;
-  left: 50%; top: 52%;
-  transform: translate(-50%, -50%);
+  left: 50%; top: clamp(26px, 7svh, 84px);
+  transform: translate(-50%, 0);
   width: min(88%, 680px);
   margin: 0;
   text-align: center;

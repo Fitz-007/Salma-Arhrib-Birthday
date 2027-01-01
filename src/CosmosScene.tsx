@@ -1,25 +1,80 @@
 import { useEffect, useRef } from "react";
+import { todaysFlower } from "./dawnVariants";
 
 const ZOOM_SCREENS = 1.4;
 
-// Narrative captions that fade in over the zoom. `at` is a window on a combined
-// timeline j: j = progress (0→1, galaxy→Earth) then 1 + exit (1→2, leaving Earth).
-type Stop = { at: [number, number]; eyebrow?: string[]; kicker: string; lines: string[] };
-const STOPS: Stop[] = [
-  { at: [0.00, 0.18], eyebrow: ["From a universe of possibilities", "to one very special person"],
-    kicker: "The world was already full of wonder",
-    lines: ["A sky full of possibilities.", "And somewhere, a story was waiting to begin."] },
-  { at: [0.18, 0.38], kicker: "A little closer",
-    lines: ["One galaxy.", "An ocean of stars. A thousand possible stories."] },
-  { at: [0.38, 0.60], kicker: "Our little corner of it all",
-    lines: ["One sun. Eight planets.", "And one small world with room for you."] },
-  { at: [0.60, 0.82], kicker: "A small blue home",
-    lines: ["Our Earth.", "Of all the places. Of all the moments."] },
-  { at: [0.82, 1.04], kicker: "A new chapter",
-    lines: ["A new year begins.", "One calendar turns, full of possibility."] },
-  { at: [1.08, 1.85], kicker: "The first day of 2007",
-    lines: ["And somewhere, you began."] },
+// Each caption fades in over a window on a combined timeline j:
+// j = progress (0→1, galaxy→Earth) then 1 + exit (1→2, leaving Earth).
+// The six windows are shared; only the wording changes with the day's flower theme.
+const WINDOWS: [number, number][] = [
+  [0.00, 0.18], [0.18, 0.38], [0.38, 0.60], [0.60, 0.82], [0.82, 1.04], [1.08, 1.85],
 ];
+
+type CapText = { eyebrow?: string[]; kicker: string; lines: string[] };
+
+// A themed set of six captions per flower. Same cosmic journey, different voice.
+const CAPS_BY_FLOWER: Record<string, CapText[]> = {
+  daisy: [
+    { eyebrow: ["From a universe of possibilities", "to one very special person"],
+      kicker: "The world was already full of wonder",
+      lines: ["A sky full of possibilities.", "And somewhere, a story was waiting to begin."] },
+    { kicker: "A little closer", lines: ["One galaxy.", "An ocean of stars. A thousand possible stories."] },
+    { kicker: "Our little corner of it all", lines: ["One sun. Eight planets.", "And one small world with room for you."] },
+    { kicker: "A small blue home", lines: ["Our Earth.", "Of all the places. Of all the moments."] },
+    { kicker: "A new chapter begins", lines: ["A new year begins.", "One calendar turns, full of possibility."] },
+    { kicker: "The first day of 2007", lines: ["And a little universe got its sunshine — you."] },
+  ],
+  rose: [
+    { eyebrow: ["From a whole universe of red", "to the one rose I would choose"],
+      kicker: "The world was already in bloom",
+      lines: ["A sky full of possibilities.", "And somewhere, a love story waited to begin."] },
+    { kicker: "A little closer", lines: ["One galaxy.", "A thousand gardens, and one that would be yours."] },
+    { kicker: "Our little corner of it all", lines: ["One sun. Eight planets.", "And one small world with room for you."] },
+    { kicker: "A small blue home", lines: ["Our Earth.", "Of all the gardens, of all the moments."] },
+    { kicker: "Your chapter opens", lines: ["A new year begins.", "One calendar turns, red and full of promise."] },
+    { kicker: "The first day of 2007", lines: ["And the first rose of the year bloomed — you."] },
+  ],
+  tulip: [
+    { eyebrow: ["From a universe of possibilities", "to one very special soul"],
+      kicker: "The world woke up soft",
+      lines: ["A sky full of possibilities.", "And somewhere, a gentle story waited to begin."] },
+    { kicker: "A little closer", lines: ["One galaxy.", "An ocean of stars, with a spring waiting in one of them."] },
+    { kicker: "Our little corner of it all", lines: ["One sun. Eight planets.", "And one small world with room for you."] },
+    { kicker: "A small blue home", lines: ["Our Earth.", "Of all the places, of all the mornings."] },
+    { kicker: "A fresh season begins", lines: ["A new year begins.", "One calendar turns, soft and full of spring."] },
+    { kicker: "The first day of 2007", lines: ["And the first bloom of the year opened — you."] },
+  ],
+  lavender: [
+    { eyebrow: ["From a universe of possibilities", "to one quiet, precious person"],
+      kicker: "The world was already full of wonder",
+      lines: ["A sky full of possibilities.", "And somewhere, quietly, a story waited to begin."] },
+    { kicker: "A little closer", lines: ["One galaxy.", "An ocean of calm stars, holding a thousand stories."] },
+    { kicker: "Our little corner of it all", lines: ["One sun. Eight planets.", "And one small world with room for you."] },
+    { kicker: "A small blue home", lines: ["Our Earth.", "Of all the places. Of all the quiet moments."] },
+    { kicker: "A new chapter, gently", lines: ["A new year begins.", "One calendar turns, slow and full of peace."] },
+    { kicker: "The first day of 2007", lines: ["And the world grew a little calmer — you arrived."] },
+  ],
+  sunflower: [
+    { eyebrow: ["From a universe of light", "to the one who shines brightest"],
+      kicker: "The world was already glowing",
+      lines: ["A sky full of possibilities.", "And somewhere, a bright story waited to begin."] },
+    { kicker: "A little closer", lines: ["One galaxy.", "An ocean of stars, and one light meant for you."] },
+    { kicker: "Our little corner of it all", lines: ["One sun. Eight planets.", "And one small world that turns toward the light."] },
+    { kicker: "A small blue home", lines: ["Our Earth.", "Of all the places the sun could reach."] },
+    { kicker: "A golden chapter begins", lines: ["A new year begins.", "One calendar turns, warm and full of sunshine."] },
+    { kicker: "The first day of 2007", lines: ["And the brightest light of all switched on — you."] },
+  ],
+  bluebell: [
+    { eyebrow: ["From a universe of possibilities", "to one unforgettable person"],
+      kicker: "The world was already a wide open sky",
+      lines: ["A sky full of possibilities.", "And somewhere, a story waited for its first page."] },
+    { kicker: "A little closer", lines: ["One galaxy.", "An ocean of stars. A thousand stories unwritten."] },
+    { kicker: "Our little corner of it all", lines: ["One sun. Eight planets.", "And one small world with room for you."] },
+    { kicker: "A small blue home", lines: ["Our Earth.", "Of all the places. Of all the moments."] },
+    { kicker: "The first page", lines: ["A new year begins.", "One calendar turns, and a new story opens."] },
+    { kicker: "The first day of 2007", lines: ["And the story's best character arrived — you."] },
+  ],
+};
 
 export function CosmosScene() {
   const track = useRef<HTMLElement>(null);
@@ -64,7 +119,7 @@ export function CosmosScene() {
         const j = progress < 1 ? progress : 1 + exit; // 0..2 combined timeline
         for (let i = 0; i < capsEl.children.length; i++) {
           const el = capsEl.children[i] as HTMLElement;
-          const [a, b] = STOPS[i].at;
+          const [a, b] = WINDOWS[i];
           const t = (j - a) / (b - a);
           let o = 0;
           if (t > 0 && t < 1) {
@@ -73,8 +128,8 @@ export function CosmosScene() {
           }
           el.style.opacity = String(o);
           el.style.transform = reduce
-            ? "translate(-50%, -50%)"
-            : `translate(-50%, calc(-50% + ${(0.5 - t) * 26}px))`;
+            ? "translate(-50%, 0)"
+            : `translate(-50%, ${(0.5 - t) * 26}px)`;
         }
       }
     }
@@ -121,7 +176,7 @@ export function CosmosScene() {
     <div className="cosmos-stage" ref={stage}>
       <iframe ref={frame} title="Interactive 3D cosmos, from the Milky Way to Earth" tabIndex={-1} />
       <div className="cosmos-caps" ref={caps} aria-hidden="true">
-        {STOPS.map((s, i) => (
+        {(CAPS_BY_FLOWER[todaysFlower] ?? CAPS_BY_FLOWER.daisy).map((s, i) => (
           <figure className="cosmos-cap" key={i}>
             <figcaption>
               {s.eyebrow && (
