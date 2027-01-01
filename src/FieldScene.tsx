@@ -114,14 +114,16 @@ export function FieldScene() {
             <h3 className="contacts-title reveal">You can always reach us</h3>
             <div className="contacts-grid">
               <div className="contact-card reveal">
-                <p className="contact-name">Israa</p>
+                <p className="contact-name">Israa Belaktib</p>
                 <a className="contact-line" href="tel:+212750046616">+212 750-046616</a>
                 <a className="contact-line" href="https://www.instagram.com/secret_bloomi/" target="_blank" rel="noopener noreferrer">@secret_bloomi</a>
               </div>
               <div className="contact-card reveal">
-                <p className="contact-name">Mohammed</p>
+                <p className="contact-name">Mohammed Talbani</p>
                 <a className="contact-line" href="tel:+212625951715">+212 625-951715</a>
+                <a className="contact-line" href="tel:+212723399183">+212 723-399183</a>
                 <a className="contact-line" href="https://www.instagram.com/lv.a_911/" target="_blank" rel="noopener noreferrer">@lv.a_911</a>
+                <a className="contact-line" href="mailto:mohammed.talbani.cs@gmail.com">mohammed.talbani.cs@gmail.com</a>
               </div>
             </div>
           </div>
