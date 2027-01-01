@@ -18,10 +18,7 @@ export default async function handler(req: any, res: any) {
     const body = sayingFor(time);
     const result = await sendToAll("For Salma \uD83E\uDD0D", body, `salma-${time}`);
     res.status(200).json({ time, body, ...result });
-  } catch (err: any) {
-    res.status(500).json({
-      error: String((err && err.message) || err),
-      stack: String((err && err.stack) || "").split("\n").slice(0, 5),
-    });
+  } catch {
+    res.status(500).json({ error: "send failed" });
   }
 }
