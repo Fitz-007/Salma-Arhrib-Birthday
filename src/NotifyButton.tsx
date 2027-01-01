@@ -1,22 +1,73 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pushSupported, alreadyOn, enableDailyNotes } from "./notify";
 import "./notify-button.css";
 
-// A small, gentle pill that lets Salma turn on the twice-a-day notes.
-// It only appears if push is supported + configured and she hasn't enabled it yet,
-// and it hides itself once notifications are on.
+// Turning the daily notes on:
+//  - In the installed app (APK / standalone): Android asks for notification access
+//    at launch. The moment it's granted, we subscribe silently — no button.
+//  - In a normal browser tab: Chrome needs a tap to show the permission prompt, so
+//    we show a gentle button as a fallback.
+// Once notifications are on, nothing is ever shown again.
 type State = "checking" | "idle" | "working" | "on" | "blocked";
+
+function isStandalone(): boolean {
+  return (
+    (typeof window !== "undefined" &&
+      !!window.matchMedia &&
+      window.matchMedia("(display-mode: standalone)").matches) ||
+    (typeof navigator !== "undefined" && (navigator as any).standalone === true)
+  );
+}
 
 export function NotifyButton() {
   const [state, setState] = useState<State>("checking");
+  const subscribing = useRef(false);
+
+  // Subscribe silently when permission is (or becomes) granted.
+  async function finishIfGranted(): Promise<boolean> {
+    if (!pushSupported() || typeof Notification === "undefined") return false;
+    if (Notification.permission !== "granted") return false;
+    if (subscribing.current) return false;
+    subscribing.current = true;
+    const r = await enableDailyNotes(); // already granted → no prompt, just subscribe + register
+    subscribing.current = false;
+    if (r.ok) setState("on");
+    return r.ok;
+  }
 
   useEffect(() => {
-    if (!pushSupported()) { setState("on"); return; } // nothing to show
-    if (typeof Notification !== "undefined" && Notification.permission === "denied") {
-      setState("blocked");
-      return;
-    }
-    alreadyOn().then((on) => setState(on ? "on" : "idle"));
+    if (!pushSupported()) { setState("on"); return; } // nothing to show / not configured
+
+    if (Notification.permission === "granted") { finishIfGranted(); return; }
+    if (Notification.permission === "denied") { setState(isStandalone() ? "on" : "blocked"); return; }
+
+    // permission is "default": in the app, wait a moment for Android's own prompt;
+    // only fall back to a button if it's still not granted.
+    alreadyOn().then((on) => {
+      if (on) { setState("on"); return; }
+      if (isStandalone()) {
+        setState("checking");
+        window.setTimeout(() => {
+          if (Notification.permission === "granted") finishIfGranted();
+          else if (Notification.permission === "default") setState("idle");
+          else setState("on");
+        }, 2500);
+      } else {
+        setState("idle");
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Re-check when the app is brought back to the foreground (e.g. right after the
+  // user taps "Allow" on Android's system dialog).
+  useEffect(() => {
+    const onVisible = () => {
+      if (document.visibilityState === "visible") finishIfGranted();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (state === "checking" || state === "on") return null;
