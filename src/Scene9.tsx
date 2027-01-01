@@ -381,6 +381,11 @@ export function Scene9({ layout }: { layout?: number } = {}) {
               <figcaption>and all of us, together <span aria-hidden="true">✌️</span></figcaption>
             </figure>
 
+            <figure className="secret-photo p-draw">
+              <img src="/israa-bunny.png" alt="A little bunny Israa sketched, with a tiny bee and the word Bunnbee" loading="lazy" />
+              <figcaption>a little bunny I kept drawing while we studied &mdash; too tired to stop <span aria-hidden="true">🐰</span><br /><span className="draw-date">31&middot;12&middot;2026</span></figcaption>
+            </figure>
+
             <blockquote className="secret-note">
               <p>
                 Happy birthday to my favourite beach buddy, music partner, and

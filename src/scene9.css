@@ -919,6 +919,17 @@
 .p-heart { transform: rotate(-2.2deg); }
 .p-sand { transform: rotate(1.8deg); }
 .p-crew { transform: rotate(-1.4deg); }
+.p-draw { transform: rotate(1.3deg); }
+.p-draw img { background: #fff; }
+.draw-date {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  color: var(--rose-deep);
+  opacity: 0.75;
+}
 
 /* ---- Israa's beach note ---- */
 .secret-note {
