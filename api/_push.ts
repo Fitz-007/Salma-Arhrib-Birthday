@@ -4,8 +4,11 @@ import webpush from "web-push";
 import { kv } from "@vercel/kv";
 import sayings from "./sayings.json";
 
-type Saying = { day: number; time: "morning" | "night"; saying: string };
+type Saying = { day: number; time: string; saying: string };
 const SUBS_KEY = "salma:subs";
+
+// Valid send times (local Casablanca), matching the sayings data.
+export const SLOTS = ["08:00", "13:00", "18:00", "23:00"] as const;
 
 export function configureVapid() {
   webpush.setVapidDetails(
@@ -15,8 +18,10 @@ export function configureVapid() {
   );
 }
 
-// Day of the year (1..365) in Salma's timezone, so the date rolls over at local midnight.
-export function dayOfYearCasablanca(now = new Date()): number {
+// Day index 1..730 in Salma's timezone — a 2-year cycle aligned to the calendar:
+// 2027 -> days 1..365, 2028 -> days 366..730, 2029 -> 1..365 again, and so on.
+// The date rolls over at local midnight.
+export function dayIndexCasablanca(now = new Date()): number {
   const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Africa/Casablanca",
     year: "numeric",
@@ -26,12 +31,13 @@ export function dayOfYearCasablanca(now = new Date()): number {
   const [y, m, d] = parts.split("-").map(Number);
   const start = Date.UTC(y, 0, 1);
   const today = Date.UTC(y, m - 1, d);
-  const doy = Math.floor((today - start) / 86400000) + 1;
-  return Math.min(Math.max(doy, 1), 365); // leap day (366) reuses day 365
+  const doy = Math.min(Math.max(Math.floor((today - start) / 86400000) + 1, 1), 365);
+  const yearParity = (((y - 2027) % 2) + 2) % 2; // 0 in 2027/2029/..., 1 in 2028/2030/...
+  return doy + yearParity * 365; // 1..730
 }
 
-export function sayingFor(slot: "morning" | "night"): string {
-  const day = dayOfYearCasablanca();
+export function sayingFor(slot: string): string {
+  const day = dayIndexCasablanca();
   const list = sayings as Saying[];
   const hit =
     list.find((r) => r.day === day && r.time === slot) ||
