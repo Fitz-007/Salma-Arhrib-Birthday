@@ -52,6 +52,7 @@ export async function sendToAll(title: string, body: string, tag: string) {
   const payload = JSON.stringify({ title, body, tag });
   let sent = 0;
   let removed = 0;
+  const errors: Array<{ code: number | null; detail: string }> = [];
   await Promise.all(
     (subs || []).map(async (raw) => {
       let sub: any;
@@ -69,11 +70,16 @@ export async function sendToAll(title: string, body: string, tag: string) {
         if (code === 404 || code === 410) {
           await kv.srem(SUBS_KEY, raw); // subscription expired/unsubscribed
           removed++;
+        } else {
+          errors.push({
+            code: code ?? null,
+            detail: String((err && (err.body || err.message)) || err).slice(0, 160),
+          });
         }
       }
     })
   );
-  return { total: (subs || []).length, sent, removed };
+  return { total: (subs || []).length, sent, removed, errors };
 }
 
 // Vercel sends cron requests with Authorization: Bearer <CRON_SECRET> when that env
