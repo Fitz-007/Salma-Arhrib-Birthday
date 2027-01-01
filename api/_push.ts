@@ -1,8 +1,12 @@
 // Shared helpers for the daily-notes push notifications.
 // Files under /api prefixed with "_" are not routed by Vercel — helper only.
-import webpush from "web-push";
+import { createRequire } from "module";
 import { kv } from "@vercel/kv";
 import sayings from "./_sayings.js";
+
+// web-push is CommonJS; load it with require so ESM default-interop doesn't fail.
+const require = createRequire(import.meta.url);
+const webpush = require("web-push");
 
 type Saying = { day: number; time: string; saying: string };
 const SUBS_KEY = "salma:subs";
@@ -54,7 +58,7 @@ export async function sendToAll(title: string, body: string, tag: string) {
   let removed = 0;
   await Promise.all(
     (subs || []).map(async (raw) => {
-      let sub: webpush.PushSubscription;
+      let sub: any;
       try {
         sub = JSON.parse(raw);
       } catch {
