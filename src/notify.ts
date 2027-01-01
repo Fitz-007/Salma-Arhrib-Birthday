@@ -48,25 +48,44 @@ function withTimeout<T>(p: Promise<T>, ms: number, label: string): Promise<T> {
 export async function enableDailyNotes(): Promise<EnableResult> {
   if (!pushSupported()) return { ok: false, reason: "unsupported" };
   try {
-    // The permission prompt may wait on the user tapping Android's dialog.
-    const perm = await withTimeout(
-      Promise.resolve(Notification.requestPermission()),
-      60000,
-      "permission"
-    );
-    if (perm !== "granted") return { ok: false, reason: "denied" };
+    // Ask for permission — but inside the installed app (TWA) this prompt can hang
+    // forever. Don't let it block us: wait only briefly, then fall through and try
+    // to subscribe anyway; the app's Android notification permission may already
+    // allow it, and subscribe() gives a real result either way.
+    let perm = Notification.permission;
+    if (perm !== "granted") {
+      try {
+        perm = await withTimeout(
+          Promise.resolve(Notification.requestPermission()),
+          8000,
+          "permission"
+        );
+      } catch {
+        perm = Notification.permission;
+      }
+    }
+    if (perm === "denied") return { ok: false, reason: "denied" };
 
     const reg = await withTimeout(navigator.serviceWorker.ready, 15000, "sw");
     let sub = await reg.pushManager.getSubscription();
     if (!sub) {
-      sub = await withTimeout(
-        reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(PUBLIC_KEY as string),
-        }),
-        20000,
-        "subscribe"
-      );
+      try {
+        sub = await withTimeout(
+          reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(PUBLIC_KEY as string),
+          }),
+          20000,
+          "subscribe"
+        );
+      } catch (e: any) {
+        const m = (e && (e.name || e.message)) || "subscribe";
+        // Permission never actually granted → guide the user to enable it.
+        if (/NotAllowed|denied|permission/i.test(String(e?.name) + String(e?.message))) {
+          return { ok: false, reason: "needs-permission" };
+        }
+        return { ok: false, reason: m };
+      }
     }
 
     const res = await withTimeout(

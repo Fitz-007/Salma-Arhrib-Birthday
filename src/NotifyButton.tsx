@@ -106,7 +106,9 @@ export function NotifyButton() {
     <div className="notify-wrap">
       {msg && state !== "working" && (
         <div className="notify-pill notify-pill--hint" role="status">
-          Couldn’t turn on notifications ({msg}). Tap to try again.
+          {msg === "needs-permission"
+            ? "Allow notifications for this app in your phone’s settings, then tap again."
+            : `Couldn’t turn on notifications (${msg}). Tap to try again.`}
         </div>
       )}
       <button
