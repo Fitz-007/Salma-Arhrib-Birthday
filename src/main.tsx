@@ -45,6 +45,11 @@ function App() {
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
 initSplash();
 
+// Keep the page unselectable: block Ctrl/Cmd+A (select all).
+window.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && (e.key === "a" || e.key === "A")) e.preventDefault();
+});
+
 // Register the service worker so the site can be installed as an app and opens
 // instantly (and offline) on repeat visits. Only in built output (never during
 // dev, where it would fight Vite's hot reload) and only in a secure context.
