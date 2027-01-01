@@ -105,6 +105,27 @@ export function FieldScene() {
             <p className="letter-heart reveal" aria-hidden="true">🤍</p>
           </article>
         </div>
+
+        {/* contacts — how to reach us, over the same still field */}
+        <div className="field-contacts">
+          <div className="letter-scrim" aria-hidden="true" />
+          <div className="contacts">
+            <p className="contacts-kicker reveal">stay close</p>
+            <h3 className="contacts-title reveal">You can always reach us</h3>
+            <div className="contacts-grid">
+              <div className="contact-card reveal">
+                <p className="contact-name">Israa</p>
+                <a className="contact-line" href="tel:+212750046616">+212 750-046616</a>
+                <a className="contact-line" href="https://www.instagram.com/secret_bloomi/" target="_blank" rel="noopener noreferrer">@secret_bloomi</a>
+              </div>
+              <div className="contact-card reveal">
+                <p className="contact-name">Mohammed</p>
+                <a className="contact-line" href="tel:+212625951715">+212 625-951715</a>
+                <a className="contact-line" href="https://www.instagram.com/lv.a_911/" target="_blank" rel="noopener noreferrer">@lv.a_911</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
