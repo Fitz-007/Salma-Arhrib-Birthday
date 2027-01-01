@@ -79,12 +79,13 @@ export async function enableDailyNotes(): Promise<EnableResult> {
           "subscribe"
         );
       } catch (e: any) {
-        const m = (e && (e.name || e.message)) || "subscribe";
+        const name = String(e?.name || "");
+        const message = String(e?.message || "");
         // Permission never actually granted → guide the user to enable it.
-        if (/NotAllowed|denied|permission/i.test(String(e?.name) + String(e?.message))) {
+        if (/NotAllowed|denied|permission/i.test(name + message)) {
           return { ok: false, reason: "needs-permission" };
         }
-        return { ok: false, reason: m };
+        return { ok: false, reason: (message || name || "subscribe").slice(0, 48) };
       }
     }
 
@@ -100,6 +101,9 @@ export async function enableDailyNotes(): Promise<EnableResult> {
     if (!res.ok) return { ok: false, reason: "server-" + res.status };
     return { ok: true };
   } catch (err: any) {
-    return { ok: false, reason: (err && err.message) || "error" };
+    return {
+      ok: false,
+      reason: String((err && err.message) || (err && err.name) || "error").slice(0, 48),
+    };
   }
 }
