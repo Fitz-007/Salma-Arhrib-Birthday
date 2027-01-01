@@ -21,6 +21,7 @@ function isStandalone(): boolean {
 
 export function NotifyButton() {
   const [state, setState] = useState<State>("checking");
+  const [msg, setMsg] = useState<string | null>(null);
   const subscribing = useRef(false);
 
   // Subscribe silently when permission is (or becomes) granted.
@@ -31,7 +32,14 @@ export function NotifyButton() {
     subscribing.current = true;
     const r = await enableDailyNotes(); // already granted → no prompt, just subscribe + register
     subscribing.current = false;
-    if (r.ok) setState("on");
+    if (r.ok) {
+      setMsg(null);
+      setState("on");
+    } else if (r.reason !== "denied") {
+      // Granted but couldn't finish (e.g. push service): show the button so it can retry.
+      setMsg(r.reason || "error");
+      setState("idle");
+    }
     return r.ok;
   }
 
@@ -81,21 +89,36 @@ export function NotifyButton() {
   }
 
   const onClick = async () => {
+    setMsg(null);
     setState("working");
     const r = await enableDailyNotes();
-    setState(r.ok ? "on" : r.reason === "denied" ? "blocked" : "idle");
+    if (r.ok) {
+      setState("on");
+    } else if (r.reason === "denied") {
+      setState("blocked");
+    } else {
+      setMsg(r.reason || "error");
+      setState("idle");
+    }
   };
 
   return (
-    <button
-      type="button"
-      className="notify-pill"
-      onClick={onClick}
-      disabled={state === "working"}
-      aria-label="Turn on daily notes for Salma"
-    >
-      <span className="notify-bell" aria-hidden="true">🔔</span>
-      {state === "working" ? "Turning on…" : "Turn on daily notes"}
-    </button>
+    <div className="notify-wrap">
+      {msg && state !== "working" && (
+        <div className="notify-pill notify-pill--hint" role="status">
+          Couldn’t turn on notifications ({msg}). Tap to try again.
+        </div>
+      )}
+      <button
+        type="button"
+        className="notify-pill"
+        onClick={onClick}
+        disabled={state === "working"}
+        aria-label="Turn on daily notes for Salma"
+      >
+        <span className="notify-bell" aria-hidden="true">🔔</span>
+        {state === "working" ? "Turning on…" : "Turn on daily notes"}
+      </button>
+    </div>
   );
 }

@@ -35,3 +35,23 @@
   color: #6a4b62;
   background: rgba(255, 238, 244, 0.96);
 }
+
+/* Stacks the retry hint above the button, centered at the bottom. */
+.notify-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  max-width: min(92vw, 420px);
+}
+.notify-wrap .notify-pill {
+  position: static;
+  left: auto;
+  transform: none;
+}
+.notify-wrap .notify-pill:active { transform: scale(0.97); }
