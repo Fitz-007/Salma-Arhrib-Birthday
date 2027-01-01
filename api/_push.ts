@@ -48,17 +48,25 @@ export function sayingFor(slot: string): string {
 // Send one notification to every stored subscription; prune ones that are gone.
 export async function sendToAll(title: string, body: string, tag: string) {
   configureVapid();
-  const subs = (await kv.smembers(SUBS_KEY)) as string[] | null;
+  const subs = (await kv.smembers(SUBS_KEY)) as any[] | null;
   const payload = JSON.stringify({ title, body, tag });
   let sent = 0;
   let removed = 0;
   const errors: Array<{ code: number | null; detail: string }> = [];
   await Promise.all(
     (subs || []).map(async (raw) => {
-      let sub: any;
-      try {
-        sub = JSON.parse(raw);
-      } catch {
+      // @vercel/kv auto-deserializes JSON, so a member may already be an object;
+      // only parse when it's still a string.
+      let sub: any = raw;
+      if (typeof raw === "string") {
+        try {
+          sub = JSON.parse(raw);
+        } catch {
+          await kv.srem(SUBS_KEY, raw);
+          return;
+        }
+      }
+      if (!sub || !sub.endpoint) {
         await kv.srem(SUBS_KEY, raw);
         return;
       }
