@@ -43,6 +43,12 @@ html, body {
   user-select: none;
   -webkit-touch-callout: none;
 }
+/* No dragging images or other elements (no drag-ghost). */
+img, a, svg, video, canvas {
+  -webkit-user-drag: none;
+  user-drag: none;
+  -webkit-touch-callout: none;
+}
 .studio { min-height: 100svh; display: flex; flex-direction: column; }
 .intro-track { height: 260svh; position: relative; z-index: 1; }
 .intro-stage {

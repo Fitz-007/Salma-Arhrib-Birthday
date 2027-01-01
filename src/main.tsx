@@ -49,6 +49,8 @@ initSplash();
 window.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && (e.key === "a" || e.key === "A")) e.preventDefault();
 });
+// No dragging images or anything else off the page (no drag-ghost).
+window.addEventListener("dragstart", (e) => e.preventDefault());
 
 // Register the service worker so the site can be installed as an app and opens
 // instantly (and offline) on repeat visits. Only in built output (never during
