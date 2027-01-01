@@ -1,12 +1,8 @@
 // Shared helpers for the daily-notes push notifications.
 // Files under /api prefixed with "_" are not routed by Vercel — helper only.
-import { createRequire } from "module";
+import { setVapidDetails, sendNotification } from "web-push";
 import { kv } from "@vercel/kv";
 import sayings from "./_sayings.js";
-
-// web-push is CommonJS; load it with require so ESM default-interop doesn't fail.
-const require = createRequire(import.meta.url);
-const webpush = require("web-push");
 
 type Saying = { day: number; time: string; saying: string };
 const SUBS_KEY = "salma:subs";
@@ -15,7 +11,7 @@ const SUBS_KEY = "salma:subs";
 export const SLOTS = ["08:00", "13:00", "18:00", "23:00"] as const;
 
 export function configureVapid() {
-  webpush.setVapidDetails(
+  setVapidDetails(
     process.env.VAPID_SUBJECT || "mailto:notifications@salma-arhrib-birthday.vercel.app",
     process.env.VAPID_PUBLIC_KEY || "",
     process.env.VAPID_PRIVATE_KEY || ""
@@ -66,7 +62,7 @@ export async function sendToAll(title: string, body: string, tag: string) {
         return;
       }
       try {
-        await webpush.sendNotification(sub, payload);
+        await sendNotification(sub, payload);
         sent++;
       } catch (err: any) {
         const code = err && err.statusCode;
