@@ -1,7 +1,7 @@
 // Triggered by Vercel Cron four times a day (08:00, 13:00, 18:00, 23:00 Casablanca).
 // The cron path carries ?time=HH:MM; this sends that slot's saying for today's
 // position in the 2-year cycle to every subscribed phone.
-import { sendToAll, sayingFor, cronAllowed, SLOTS } from "./_push";
+import { sendToAll, sayingFor, cronAllowed, SLOTS } from "./_push.js";
 
 export default async function handler(req: any, res: any) {
   try {

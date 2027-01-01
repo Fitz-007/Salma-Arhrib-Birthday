@@ -2,7 +2,7 @@
 // Files under /api prefixed with "_" are not routed by Vercel — helper only.
 import webpush from "web-push";
 import { kv } from "@vercel/kv";
-import sayings from "./sayings.json";
+import sayings from "./_sayings.js";
 
 type Saying = { day: number; time: string; saying: string };
 const SUBS_KEY = "salma:subs";

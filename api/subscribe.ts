@@ -1,6 +1,6 @@
 // Stores a phone's push subscription so the daily cron can reach it.
 import { kv } from "@vercel/kv";
-import { SUBSCRIPTIONS_KEY } from "./_push";
+import { SUBSCRIPTIONS_KEY } from "./_push.js";
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
