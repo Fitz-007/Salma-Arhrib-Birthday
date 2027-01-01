@@ -4,7 +4,7 @@
 // (their URL changes when they change); the page itself is fetched network-first
 // so new deploys always show, falling back to cache only when offline.
 
-const CACHE = "salma-v2";
+const CACHE = "salma-v3";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

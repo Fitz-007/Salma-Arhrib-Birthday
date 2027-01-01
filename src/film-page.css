@@ -2,6 +2,11 @@
 .film { --night: #16070b; --tone: #c0395a; --soft: #ffc4cf; --panel: rgb(255 255 255 / .06); --edge: color-mix(in srgb, var(--soft) 18%, transparent);
   position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0 max(16px, 6vw) 6svh; box-sizing: border-box; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; color: #fff; font-family: system-ui, sans-serif;
   background: radial-gradient(ellipse 90% 45% at 50% 0, color-mix(in srgb, var(--tone) 42%, var(--night)), var(--night) 100%) local, var(--night); }
+/* The film page is a modal <dialog> (top layer) — pin no-select / no-drag here too. */
+.film, .film * {
+  -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+  -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none;
+}
 .film--tulip { --night: #1a0b0c; --tone: #e2685f; --soft: #ffc9bd; }
 .film--daisy { --night: #0e1108; --tone: #8a9c45; --soft: #e8efb8; }
 .film--sunflower { --night: #150e04; --tone: #d98a0b; --soft: #ffd873; }
