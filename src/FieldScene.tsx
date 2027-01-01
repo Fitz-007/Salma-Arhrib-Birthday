@@ -128,7 +128,6 @@ export function FieldScene() {
                 <a className="contact-line" href="mailto:mohammed.talbani.cs@gmail.com">mohammed.talbani.cs@gmail.com</a>
                 <a className="contact-line" href="mailto:m.talbani0481@uca.ac.ma">m.talbani0481@uca.ac.ma</a>
                 <a className="contact-line" href="mailto:talbanimohammed007@gmail.com">talbanimohammed007@gmail.com</a>
-                <a className="contact-line" href="mailto:moewhatsapp.backup@gmail.com">moewhatsapp.backup@gmail.com</a>
                 <a className="contact-line" href="mailto:talbanimohammed.inv@gmail.com">talbanimohammed.inv@gmail.com</a>
                 <a className="contact-line" href="mailto:talbanimohammed.study@gmail.com">talbanimohammed.study@gmail.com</a>
                 <a className="contact-line" href="mailto:tangtangsahur20@gmail.com">tangtangsahur20@gmail.com</a>
