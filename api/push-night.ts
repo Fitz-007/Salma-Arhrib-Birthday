@@ -1,4 +1,4 @@
-// Triggered by Vercel Cron at 17:30 UTC (18:30 in Casablanca). Sends the day's
+// Triggered by Vercel Cron at 18:00 UTC (19:00 in Casablanca). Sends the day's
 // night saying to every subscribed phone.
 import { sendToAll, sayingFor, cronAllowed } from "./_push";
 

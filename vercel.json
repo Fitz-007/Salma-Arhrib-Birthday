@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "crons": [
     { "path": "/api/push-morning", "schedule": "0 11 * * *" },
-    { "path": "/api/push-night", "schedule": "30 17 * * *" }
+    { "path": "/api/push-night", "schedule": "0 18 * * *" }
   ],
   "headers": [
     {
