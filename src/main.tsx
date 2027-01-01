@@ -14,6 +14,7 @@ import { Scene9 } from "./Scene9";
 import { CakeScene } from "./CakeScene";
 import { FieldScene } from "./FieldScene";
 import { initSplash } from "./splash";
+import { NotifyButton } from "./NotifyButton";
 import "./style.css";
 
 function App() {
@@ -42,7 +43,7 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById("root")!).render(<StrictMode><App /><NotifyButton /></StrictMode>);
 initSplash();
 
 // Keep the page unselectable: block Ctrl/Cmd+A (select all).

@@ -1,0 +1,37 @@
+.notify-pill {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: min(92vw, 420px);
+  padding: 0.7em 1.15em;
+  border: 0;
+  border-radius: 999px;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: clamp(13px, 2.4vw, 15px);
+  font-weight: 700;
+  color: #5a2336;
+  background: rgba(255, 224, 234, 0.96);
+  box-shadow: 0 8px 26px rgba(120, 74, 98, 0.34);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.notify-pill:hover { box-shadow: 0 10px 30px rgba(120, 74, 98, 0.42); }
+.notify-pill:active { transform: translateX(-50%) scale(0.97); }
+.notify-pill:disabled { opacity: 0.8; cursor: default; }
+.notify-bell { font-size: 1.05em; }
+
+.notify-pill--hint {
+  cursor: default;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.35;
+  color: #6a4b62;
+  background: rgba(255, 238, 244, 0.96);
+}
